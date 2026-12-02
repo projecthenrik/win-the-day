@@ -3,326 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Win the Day</title>
+<title>Office Games: quick daily games for your break</title>
+<meta name="description" content="Quick daily games to play on your break and compare with your team.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: loud, cheeky, mid-2000s free-games-portal energy; quick to read on a phone.
-   IDEA: a sticker-covered Flash game site, with the ladder as the toy at its centre.
-   PICTURE: a chunky outlined ladder; during play it is the live climb meter.
-   COLOUR and TYPE: electric blue with a dot grid, lime, orange, pink and cyan stickers, black ink outlines. Bungee + Nunito.
-   LAYOUT: one column on phones; ladder beside the question card from 640px up. */
 :root{color-scheme:light;--blue:#1f5bff;--lime:#c6ff1a;--orange:#ff7a1a;--pink:#ff4fa3;--cyan:#3fd8ff;--ink:#111;--paper:#fff;--soft:#eef2ff;--muted:#4a4f66}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background-color:var(--blue);background-image:radial-gradient(rgba(255,255,255,.14) 2px,transparent 2.6px);background-size:18px 18px;color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-.wrap{max-width:940px;margin:0 auto;padding:18px max(4vw,14px) 48px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-.logo{display:inline-block;transform:rotate(-4deg);background:var(--lime);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:6px 12px 3px;font:24px/1 Bungee,sans-serif;white-space:nowrap}
+body{margin:0;background-color:var(--blue);background-image:radial-gradient(rgba(255,255,255,.14) 2px,transparent 2.6px);background-size:18px 18px;color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 56px}
+h1,h2{font-family:Bungee,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+a:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:34px}
+.logo{display:inline-block;transform:rotate(-4deg);background:var(--lime);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:7px 14px 4px;font:26px/1 Bungee,sans-serif;white-space:nowrap;color:var(--ink);text-decoration:none}
 .pill{background:var(--ink);color:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;white-space:nowrap}
-.stk{background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink)}
-h1,h2,h3{font-family:Bungee,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,8vw,52px)}h3{font-size:18px;margin-bottom:12px}
-button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-.btn{font:18px/1 Bungee,sans-serif;background:var(--lime);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:14px 22px;min-height:52px}
-.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-.btn.alt{background:#fff}.btn.org{background:var(--orange)}
-.link{background:none;border:0;color:var(--ink);text-decoration:underline;font-weight:800;min-height:44px;padding:8px}
-.hidden{display:none!important}
-.muted{color:var(--muted)}.small{font-size:14px}
-/* intro */
-.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
-.intro .stk{padding:clamp(20px,4vw,32px)}
-.lead{font-size:19px;font-weight:700;margin:12px 0 18px}
-.rules{display:grid;gap:10px;margin:0 0 22px;padding:0;list-style:none}
-.rules li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}
-.rules i{width:40px;height:40px;border:3px solid var(--ink);border-radius:10px;display:grid;place-items:center;font:16px Bungee,sans-serif;font-style:normal}
-.note{font-size:13px;color:var(--muted);margin:14px 0 0}
-.intro svg{width:100%;max-height:460px;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.25))}
-.burst{position:absolute}
-/* play */
-.play{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
-.ladder{position:relative;display:flex;flex-direction:column;gap:7px;padding:6px 10px;border-left:6px solid var(--ink);border-right:6px solid var(--ink);background:rgba(0,0,0,.14)}
-.rung{height:36px;border:3px solid var(--ink);border-radius:8px;background:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;transition:transform .2s}
-.rung.ok{background:var(--lime)}.rung.life{background:var(--orange)}.rung.out{background:var(--pink)}
-.rung.cur{background:var(--cyan);transform:scale(1.14)}
-.rung.pok,.rung.pno{border-style:dashed;background:rgba(255,255,255,.75)}.rung.pno{color:#a3135c}
-.card{padding:clamp(16px,3vw,24px)}
-.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-.tag{background:var(--ink);color:var(--lime);border-radius:999px;padding:4px 11px;font-weight:900;font-size:13px}
-.life{display:inline-flex;align-items:center;gap:6px;border:3px solid var(--ink);border-radius:999px;padding:2px 10px 2px 4px;font-weight:900;font-size:13px;background:var(--lime)}
-.life.used{background:#ddd;color:#555;text-decoration:line-through}
-.life svg{width:22px;height:22px}
-.onb{margin:12px 0 0;background:var(--soft);border:2px dashed var(--ink);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:800}
-.timer{height:22px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin:14px 0 16px;position:relative}
-.timer i{position:absolute;inset:0;background:repeating-linear-gradient(45deg,var(--orange) 0 10px,#ffb21a 10px 20px);transform-origin:left}
-.timer b{position:absolute;right:8px;top:-1px;font:13px/22px Bungee,sans-serif}
-.q{font-size:clamp(20px,3.5vw,24px);font-weight:900;line-height:1.22;margin:0 0 16px}
-.opts{display:grid;gap:10px}
-.opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 10px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);font-weight:900;font-size:19px;text-align:left;color:var(--ink)}
-.opt:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
-.opt .k{width:34px;height:34px;flex:none;border:3px solid var(--ink);border-radius:10px;display:grid;place-items:center;font:15px Bungee,sans-serif}
-.opt.ok{background:var(--lime)}.opt.no{background:var(--pink);color:#fff}.opt:disabled{cursor:default}
-.opt.dim{opacity:.5}
-.numrow{display:flex;gap:10px;flex-wrap:wrap}
-.numrow input{flex:1 1 140px;font:900 24px Nunito,sans-serif;padding:10px 14px;border:3px solid var(--ink);border-radius:14px;min-height:56px}
-.fb{margin-top:16px;border:3px solid var(--ink);border-radius:16px;padding:14px 16px;background:var(--soft)}
-.fb.good{background:var(--lime)}.fb.lifeuse{background:#ffd9b8}.fb.bad{background:#ffd0e6}
-.fb h4{font:20px/1.1 Bungee,sans-serif;margin:0 0 6px}
-.fb p{margin:.3em 0}.fb .why{font-weight:700}
-.fb .row{margin-top:12px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.shake{animation:sh .35s}
-@keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
-/* result */
-.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:clamp(18px,3vw,28px)}
-.medal{width:118px;height:118px;border-radius:50%;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);display:grid;place-items:center;text-align:center;font:15px/1.05 Bungee,sans-serif;transform:rotate(-8deg);padding:10px}
-.big{font:clamp(34px,8vw,50px)/1 Bungee,sans-serif}
-.panel{padding:clamp(16px,3vw,24px);margin-top:18px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.dist{display:grid;gap:4px}
-.drow{display:grid;grid-template-columns:96px minmax(0,1fr) 50px;gap:10px;align-items:center;font-size:13px;font-weight:800}
-.drow .bar{height:16px;border-radius:0 5px 5px 0;background:#c9d6ff}
-.drow.me .bar{background:var(--orange);outline:2px solid var(--ink)}
-.drow .v{text-align:right;white-space:nowrap;color:var(--muted)}.drow.me .v{color:var(--ink)}
-pre.share{background:var(--soft);border:2px dashed var(--ink);border-radius:14px;padding:14px;font:700 15px/1.5 Nunito,system-ui,sans-serif;white-space:pre-wrap;margin:0 0 12px}
-.review{list-style:none;margin:0;padding:0}
-.review li{border-bottom:2px solid var(--soft);padding:10px 0}.review li:last-child{border:0}
-.chip{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:0 8px;font-size:12px;font-weight:900;margin-right:6px}
-.c-ok{background:var(--lime)}.c-life{background:var(--orange)}.c-out{background:var(--pink);color:#fff}.c-pok{background:#fff;border-style:dashed}.c-pno{background:#fff;border-style:dashed;color:#a3135c}.c-nr{background:#eee;border-color:#999;color:#555}
-.review details{margin-top:4px}.review summary{cursor:pointer;font-weight:800;color:var(--blue);min-height:32px}
-@media(max-width:700px){.grid2{grid-template-columns:1fr}}
-@media(max-width:640px){.intro{grid-template-columns:1fr}.intro svg{max-height:280px;order:-1}
- .play{grid-template-columns:66px minmax(0,1fr);gap:12px}.ladder{padding:4px 6px;gap:5px;border-width:0 5px}
- .rung{height:30px;font-size:11px;border-width:2px;border-radius:6px}.hero{grid-template-columns:1fr;justify-items:start}
- .logo{font-size:19px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{color:#fff;margin:0 0 30px}
+.hero h1{font-size:clamp(40px,8vw,68px);text-shadow:4px 4px 0 var(--ink)}
+.hero p{font-size:clamp(18px,2.4vw,21px);font-weight:800;max-width:36em;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:24px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+a.card:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.art{height:170px;border-bottom:3px solid var(--ink);display:grid;place-items:center;position:relative}
+.art svg{height:150px;width:auto}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h2{font-size:24px}
+.body p{margin:0;color:var(--muted);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tag{border:2px solid var(--ink);border-radius:999px;padding:0 9px;font-size:12px;font-weight:900;background:var(--soft)}
+.play{margin-top:auto;padding-top:8px;font:17px/1 Bungee,sans-serif}
+.sticker{position:absolute;top:12px;right:12px;transform:rotate(8deg);background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:10px;padding:4px 8px 2px;font:13px/1 Bungee,sans-serif}
+.soon{background:rgba(255,255,255,.12);border:3px dashed rgba(255,255,255,.8);box-shadow:none;color:#fff}
+.soon .art{border-bottom:3px dashed rgba(255,255,255,.8)}
+.soon .body p{color:rgba(255,255,255,.85)}
+.soon .q{font:84px/1 Bungee,sans-serif;color:rgba(255,255,255,.85)}
+footer{color:#fff;font-weight:800;margin-top:40px;font-size:14px;opacity:.9}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><span class="logo">WIN THE DAY</span><span class="pill" id="dayPill"></span></div>
+ <div class="top"><a class="logo" href="/">OFFICE GAMES</a><span class="pill">New ladders daily</span></div>
 
-<section id="intro" class="intro">
- <div class="stk">
-  <h1>Climb the ladder.</h1>
-  <p class="lead">Ten questions, each harder than the last. Reach the top 1% and you win the day.</p>
-  <ul class="rules">
-   <li><i style="background:var(--lime)">1</i><span><b>One lifeline.</b> Everyone gets one wrong answer and keeps climbing.</span></li>
-   <li><i style="background:var(--pink)">2</i><span><b>Second wrong answer locks your score,</b> but you can play on and see how far you'd have got.</span></li>
-   <li><i style="background:var(--cyan)">20</i><span><b>Seconds a question</b> (30 for the last). Same score? The faster climber ranks higher.</span></li>
-  </ul>
-  <button class="btn" id="go">Start today's climb</button>
-  <p class="note">Prototype · sample ladder. Rankings come from a simulated crowd of 20,000 players until real results exist.</p>
- </div>
- <svg viewBox="0 0 300 450" role="img" aria-label="A chunky cartoon ladder of ten rungs, labelled 90% at the bottom to 1% at the top">
-  <g id="lad"></g>
- </svg>
-</section>
+ <header class="hero">
+  <h1>Games for your break.</h1>
+  <p>Quick daily games you can finish before the kettle boils. Then send your score to the group chat.</p>
+ </header>
 
-<section id="play" class="play hidden">
- <div class="ladder" id="ladder" aria-hidden="true"></div>
- <div class="stk card" id="card">
-  <div class="meta"><span class="tag" id="tag"></span><span class="life" id="life"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#111" stroke-width="2.5"/><circle cx="12" cy="12" r="4" fill="var(--blue)" stroke="#111" stroke-width="2"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5" stroke="var(--pink)" stroke-width="3"/></svg><span id="lifeTxt">LIFELINE</span></span></div>
-  <p class="onb hidden" id="onb"></p>
-  <div class="timer"><i id="bar"></i><b id="clock"></b></div>
-  <p class="q" id="qt"></p>
-  <div id="ans"></div>
-  <div id="fb" aria-live="polite"></div>
- </div>
-</section>
+ <main class="grid">
+  <a class="card" href="/win-the-day/">
+   <span class="sticker">DAILY</span>
+   <div class="art" style="background:var(--lime)">
+    <svg viewBox="0 0 160 150" aria-hidden="true">
+     <rect x="30" y="6" width="10" height="140" rx="4" fill="#111"/><rect x="120" y="6" width="10" height="140" rx="4" fill="#111"/>
+     <g stroke="#111" stroke-width="3">
+      <rect x="40" y="118" width="80" height="16" rx="5" fill="#fff"/>
+      <rect x="40" y="92" width="80" height="16" rx="5" fill="#fff"/>
+      <rect x="40" y="66" width="80" height="16" rx="5" fill="#3fd8ff"/>
+      <rect x="40" y="40" width="80" height="16" rx="5" fill="#fff"/>
+      <rect x="40" y="14" width="80" height="16" rx="5" fill="#ff4fa3"/>
+     </g>
+     <g transform="translate(142 74)"><circle r="13" fill="#ff7a1a" stroke="#111" stroke-width="3"/><circle cx="-4" cy="-2" r="2.3" fill="#111"/><circle cx="4" cy="-2" r="2.3" fill="#111"/><path d="M-5 4q5 4 10 0" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+    </svg>
+   </div>
+   <div class="body">
+    <h2>Win the Day</h2>
+    <p>Ten trivia questions, each harder than the last. One lifeline. Reach the top 1% to win the day.</p>
+    <div class="tags"><span class="tag">Trivia</span><span class="tag">~3 min</span><span class="tag">1 a day</span></div>
+    <span class="play">Play →</span>
+   </div>
+  </a>
 
-<section id="result" class="hidden">
- <div class="stk hero">
-  <div class="medal" id="medal"></div>
-  <div>
-   <div class="big" id="rTop"></div>
-   <p style="font-size:18px;font-weight:800;margin:.4em 0 0" id="rLine"></p>
-   <p style="margin:.2em 0 0" id="rKnow"></p>
-   <button class="btn org hidden" id="more" style="margin-top:14px"></button>
+  <div class="card soon" aria-label="More games coming soon">
+   <div class="art"><span class="q">?</span></div>
+   <div class="body">
+    <h2>Next game</h2>
+    <p>Something new is on the way. Check back soon.</p>
+   </div>
   </div>
- </div>
- <div class="grid2">
-  <div class="stk panel"><h3>Where everyone finished</h3><div class="dist" id="dist"></div><p class="note" id="basis"></p></div>
-  <div class="stk panel"><h3>Share your climb</h3><pre class="share" id="share"></pre>
-   <div class="row"><button class="btn" id="copy">Copy result</button><span id="copied" class="small" aria-live="polite"></span></div></div>
- </div>
- <div class="stk panel"><h3>Today's ladder, explained</h3><ul class="review" id="review"></ul></div>
- <p class="row" style="margin-top:18px;color:#fff;font-weight:800"><span>One climb a day. A fresh ladder lands tomorrow.</span><button class="link" id="reset" style="color:#fff">Reset (prototype only)</button></p>
-</section>
+ </main>
+
+ <footer>officegames.xyz</footer>
 </div>
-
-<script>
-{
-const DAY={id:'2026-12-01',label:'Tue 1 Dec'};
-const TARGET=[.9,.8,.7,.6,.5,.4,.3,.2,.1,.01];
-const QS=[
- {cat:'Geography',q:'Which is the largest ocean on Earth?',o:['Pacific','Atlantic','Indian','Arctic'],a:0,
-  why:'The Pacific covers roughly a third of the planet’s surface, more than all the land on Earth put together.'},
- {cat:'Science',q:'Which gas do plants take in from the air to make their food?',o:['Carbon dioxide','Oxygen','Nitrogen','Hydrogen'],a:0,
-  why:'In photosynthesis, plants use sunlight to turn carbon dioxide and water into sugar. Oxygen is the by-product they give off.'},
- {cat:'Numbers',q:'What is 15% of 80?',o:['12','10','14','16'],a:0,
-  why:'10% of 80 is 8. 5% is half of that, 4. Add them: 8 + 4 = 12.'},
- {cat:'Wordplay',q:'Which of these is spelled correctly?',o:['Accommodate','Accomodate','Acommodate','Acomodate'],a:0,
-  why:'Two Cs and two Ms. A handy memory trick: the word is big enough to accommodate both pairs.'},
- {cat:'Geography',q:'What is the capital city of Australia?',o:['Canberra','Sydney','Melbourne','Perth'],a:0,
-  why:'Sydney and Melbourne both wanted to be capital, so a new city was built between them as a compromise. Canberra’s site was chosen in 1908.'},
- {cat:'Logic',q:'A bat and a ball cost £1.10 in total. The bat costs £1.00 more than the ball. How much does the ball cost?',o:['5p','10p','15p','1p'],a:0,
-  why:'Your brain splits £1.10 into £1 and 10p, but then the bat would only be 90p more than the ball. Try it with 5p: the bat is £1.05, which is exactly £1.00 more, and £1.05 + 5p = £1.10. In algebra: ball + (ball + £1) = £1.10, so two balls = 10p and one ball = 5p.'},
- {cat:'Science',q:'Which planet has the shortest day, spinning fastest on its axis?',o:['Jupiter','Mercury','Earth','Venus'],a:0,
-  why:'Jupiter is the biggest planet but spins once in just under 10 hours. Mercury takes about 59 Earth days to turn once, and Venus about 243.'},
- {cat:'History',q:'Which of these happened first?',o:['Teaching begins at Oxford University','The Aztec city of Tenochtitlan is founded','Gutenberg prints with movable type','Machu Picchu is built'],a:0,
-  why:'There was teaching at Oxford by 1096. Tenochtitlan was founded in 1325, and Gutenberg’s press and Machu Picchu both date from the mid-1400s.'},
- {cat:'Puzzles',q:'In a full 24 hours, how many times do the hour and minute hands of a clock exactly overlap?',o:['22','24','23','12'],a:0,
-  why:'The minute hand catches the hour hand every 1 hour 5 minutes and about 27 seconds, so it only manages 11 overlaps every 12 hours. The one you’d expect around 11 o’clock actually happens at 12. Twice round the clock makes 22.'},
- {cat:'Numbers',q:'How many squares of any size are there on a standard 8×8 chessboard? Type a number.',num:204,t:30,
-  why:'Count each size: 64 one-by-one squares, 49 two-by-two, 36 three-by-three, and so on down to one 8×8. That’s 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1 = 204.'}
-];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pctLabel=k=>Math.round(TARGET[k]*100)+'%';
-const ansText=q=>q.num!=null?String(q.num):q.o[q.a];
-const KEY='wtd2-'+DAY.id;
-const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},
- set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},del(){try{localStorage.removeItem(KEY)}catch(e){}}};
-$('dayPill').textContent=DAY.label;
-
-/* ---- scoring: correct answers before your second wrong one ---- */
-function status(res,k){
- if(k>=res.path.length)return'nr';
- if(res.outAt!=null&&k>res.outAt)return res.path[k]?'pok':'pno';
- if(res.path[k])return'ok';
- return k===res.lifeAt?'life':'out';
-}
-function score(res){let s=0;const end=res.outAt??res.path.length;for(let k=0;k<end;k++)if(res.path[k])s++;return s}
-
-/* ---- simulated crowd: ability-based players, one lifeline, same timer ---- */
-function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const N=20000;let SIM=null;
-function sim(){
- if(SIM)return SIM;
- const r=rng(20261201),th=new Float64Array(N);
- for(let i=0;i<N;i++)th[i]=Math.sqrt(-2*Math.log(r()||1e-9))*Math.cos(2*Math.PI*r());
- const sg=x=>1/(1+Math.exp(-x));
- const bs=TARGET.map(t=>{let lo=-8,hi=8;for(let k=0;k<40;k++){const m=(lo+hi)/2;let s=0;for(let i=0;i<N;i+=4)s+=sg(1.7*(th[i]-m));(s/(N/4)>t)?lo=m:hi=m}return(lo+hi)/2});
- const sc=new Uint8Array(N),time=new Float64Array(N),tot=new Uint8Array(N),dist=new Array(11).fill(0);
- for(let i=0;i<N;i++){let alive=true,life=true,s=0,tt=0,c=0;
-  for(let j=0;j<10;j++){const ok=r()<sg(1.7*(th[i]-bs[j]));if(ok)c++;
-   if(alive){tt+=Math.min(QS[j].t||20,3+r()*r()*14*(QS[j].num?2:1));if(ok)s++;else if(life)life=false;else alive=false}}
-  sc[i]=s;time[i]=tt;tot[i]=c;dist[s]++}
- return SIM={sc,time,tot,dist};
-}
-function placing(res){const s=sim(),me=score(res);let b=0;for(let i=0;i<N;i++)if(s.sc[i]>me||(s.sc[i]===me&&s.time[i]<res.time))b++;return(b+1)/(N+1)*100}
-function kplace(c){const s=sim();let b=0,t=0;for(let i=0;i<N;i++){if(s.tot[i]>c)b++;else if(s.tot[i]===c)t++}return(b+t/2+1)/(N+1)*100}
-const fmtTop=p=>p<1?(p<0.1?'0.1':p.toFixed(1)):String(Math.ceil(p));
-function tier(p){return p<=1?{t:'Won the Day',c:'var(--lime)'}:p<=10?{t:'Top 10%',c:'var(--cyan)'}:p<=50?{t:'Top half',c:'var(--orange)'}:{t:'Climber',c:'#fff'}}
-
-/* ---- intro picture ---- */
-(function(){let g='';const L=62,R=238,bot=420;
- g+=`<rect x="${L-14}" y="22" width="16" height="${bot-2}" rx="6" fill="#111"/><rect x="${R-2}" y="22" width="16" height="${bot-2}" rx="6" fill="#111"/>`;
- for(let k=0;k<10;k++){const y=bot-16-k*39;const f=k===9?'#c6ff1a':k<3?'#c6ff1a':k===3?'#3fd8ff':'#fff';
-  g+=`<rect x="${L}" y="${y-13}" width="${R-L}" height="26" rx="8" fill="${f}" stroke="#111" stroke-width="3.5"/>`+
-   `<text x="150" y="${y+5.5}" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="14" fill="#111">${pctLabel(k)} get this</text>`}
- g+=`<g transform="translate(272 ${bot-16-3*39})"><circle r="18" fill="#ff7a1a" stroke="#111" stroke-width="3.5"/><circle cx="-6" cy="-3" r="3.2" fill="#111"/><circle cx="6" cy="-3" r="3.2" fill="#111"/><path d="M-7 6q7 6 14 0" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
- g+=`<g transform="translate(40 50) rotate(-12)"><circle r="34" fill="#ff4fa3" stroke="#111" stroke-width="3.5"/><text text-anchor="middle" y="-3" font-family="Bungee" font-size="13" fill="#fff">TOP</text><text text-anchor="middle" y="14" font-family="Bungee" font-size="17" fill="#fff">1%</text></g>`;
- $('lad').innerHTML=g})();
-
-/* ---- play ---- */
-let st,raf,t0,lim,locked;
-function show(id){for(const s of['intro','play','result'])$(s).classList.toggle('hidden',s!==id);window.scrollTo(0,0)}
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const KC=['var(--orange)','var(--pink)','var(--lime)','var(--cyan)'];
-function drawLadder(){
- $('ladder').innerHTML=QS.map((q,k)=>{let c=status(st,k);if(c==='nr')c=(k===st.i&&!st.done&&!locked)?'cur':'';
-  return`<div class="rung ${c}">${pctLabel(k)}</div>`}).reverse().join('');
- const used=st.lifeAt!=null;$('life').classList.toggle('used',used);$('lifeTxt').textContent=used?'LIFELINE USED':'1 LIFELINE';
-}
-function ask(i){
- st.i=i;locked=false;const q=QS[i];drawLadder();
- $('tag').textContent=`RUNG ${i+1} · ${q.cat.toUpperCase()} · ${i===9?'ABOUT 1%':pctLabel(i)} GET THIS`;
- $('onb').classList.toggle('hidden',st.outAt==null);
- if(st.outAt!=null)$('onb').textContent=`Playing on. Your score is locked at ${score(st)} correct; these count toward your knowledge score.`;
- $('qt').textContent=q.q;$('fb').innerHTML='';$('fb').className='';
- if(q.num!=null){
-  $('ans').innerHTML='<form class="numrow" id="nf"><input id="ni" inputmode="numeric" autocomplete="off" aria-label="Your answer"><button class="btn" type="submit">Lock in</button></form>';
-  $('nf').addEventListener('submit',e=>{e.preventDefault();const v=parseInt($('ni').value.replace(/[^0-9]/g,''),10);if(isNaN(v))return;answer(v===q.num,String(v))});
-  setTimeout(()=>{try{$('ni').focus()}catch(e){}},50);
- }else{
-  const order=shuffle(q.o.map((t,j)=>j));
-  $('ans').innerHTML='<div class="opts">'+order.map((j,n)=>`<button class="opt" data-j="${j}"><span class="k" style="background:${KC[n]}">${'ABCD'[n]}</span>${esc(q.o[j])}</button>`).join('')+'</div>';
-  for(const b of $('ans').querySelectorAll('.opt'))b.addEventListener('click',()=>{const j=+b.dataset.j;answer(j===q.a,q.o[j],b)});
- }
- lim=(q.t||20)*1000;t0=performance.now();cancelAnimationFrame(raf);tick();
-}
-function tick(){const el=performance.now()-t0,left=Math.max(0,lim-el);
- $('bar').style.transform=`scaleX(${left/lim})`;$('clock').textContent=Math.ceil(left/1000);
- if(left<=0){answer(false,null);return}raf=requestAnimationFrame(tick)}
-function panel(cls,title,body,buttons){
- $('fb').className='fb '+cls;
- $('fb').innerHTML=`<h4>${esc(title)}</h4>${body}<div class="row">${buttons.map(b=>`<button class="${b.c}" id="${b.id}">${esc(b.t)}</button>`).join('')}</div>`;
- buttons.forEach((b,n)=>{$(b.id).addEventListener('click',b.f);if(n===0)try{$(b.id).focus({preventScroll:true})}catch(e){}});
- $('fb').scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-function answer(ok,pick,btn){
- if(locked)return;locked=true;cancelAnimationFrame(raf);
- const q=QS[st.i],secs=Math.min(lim,performance.now()-t0)/1000,alive=st.outAt==null,last=st.i===9;
- if(alive)st.time+=secs;st.path.push(ok);st.picks.push(pick);
- if(q.num==null){for(const b of $('ans').querySelectorAll('.opt')){b.disabled=true;const j=+b.dataset.j;if(j===q.a)b.classList.add('ok');else if(b!==btn)b.classList.add('dim')}if(btn&&!ok)btn.classList.add('no')}
- else{const inp=$('ni');if(inp)inp.disabled=true}
- const next=()=>last?finish():ask(st.i+1);
- const said=pick==null?'You ran out of time.':(q.num!=null?`You said ${esc(pick)}.`:'');
- const body=`<p><b>The answer is ${esc(ansText(q))}.</b> ${said}</p><p class="why">${esc(q.why)}</p>`;
- if(ok){save();drawLadder();
-  if(alive){$('fb').className='fb good';$('fb').innerHTML=`<h4>${last?'You made it to the top!':'Correct! Up you go.'}</h4>`}
-  else{$('fb').className='fb good';$('fb').innerHTML='<h4>Correct.</h4>'}
-  setTimeout(next,last?1400:900);return}
- $('card').classList.add('shake');setTimeout(()=>$('card').classList.remove('shake'),400);
- if(alive&&st.lifeAt==null){st.lifeAt=st.i;save();drawLadder();
-  panel('lifeuse','Lifeline used. Still climbing!',body,[{id:'nx',c:'btn',t:last?'See my result':'Next rung',f:next}]);return}
- if(alive){st.outAt=st.i;save();drawLadder();
-  const btns=last?[{id:'nx',c:'btn',t:'See my result',f:finish}]:[{id:'nx',c:'btn',t:'Keep playing',f:next},{id:'stp',c:'link',t:'See my result',f:finish}];
-  panel('bad',`That’s your climb: ${score(st)} correct`,body+(last?'':`<p class="small">Your score is locked. Play the other ${9-st.i} to see how you’d have done.</p>`),btns);return}
- save();drawLadder();
- panel('bad','Not this one',body,[{id:'nx',c:'btn',t:last?'See my result':'Next question',f:next}]);
-}
-function snap(done){return{time:+st.time.toFixed(2),path:st.path.slice(),picks:st.picks.slice(),lifeAt:st.lifeAt,outAt:st.outAt,done:!!done}}
-function save(){store.set(snap(false))}
-function finish(){st.done=true;const res=snap(true);store.set(res);result(res)}
-
-/* ---- result ---- */
-function result(res){
- const p=placing(res),T=tier(p),s=sim(),sc=score(res),total=res.path.filter(Boolean).length,all=res.path.length===10,survived=res.outAt==null&&all;
- $('medal').style.background=T.c;$('medal').textContent=T.t;
- $('rTop').textContent=`Top ${fmtTop(p)}% today`;
- $('rLine').textContent=(survived?`You made it to the top with ${sc} correct`:`Your climb ended on rung ${res.outAt+1} with ${sc} correct`)+(res.lifeAt!=null?`, lifeline used on rung ${res.lifeAt+1}`:', no lifeline needed')+` · ${res.time.toFixed(1)}s`;
- $('rKnow').innerHTML=all?`Knowledge score <b>${total}/10</b> · top ${fmtTop(kplace(total))}% of players`:`Knowledge score <b>${total}/${res.path.length}</b> so far`;
- $('more').classList.toggle('hidden',all);$('more').textContent=`Play the other ${10-res.path.length}`;
- $('more').onclick=()=>{st={i:res.path.length,time:res.time,path:res.path.slice(),picks:res.picks.slice(),lifeAt:res.lifeAt,outAt:res.outAt,done:false};show('play');ask(st.i)};
- const max=Math.max(...s.dist);
- $('dist').innerHTML=s.dist.map((n,k)=>({n,k})).reverse().map(({n,k})=>{const sh=n/N*100,me=k===sc;
-  return`<div class="drow${me?' me':''}" title="${sh.toFixed(1)}% of players scored ${k}"><span>${k} correct${me?' · you':''}</span><div class="bar" style="width:${Math.max(1,n/max*100)}%"></div><span class="v">${sh<1?sh.toFixed(1):Math.round(sh)}%</span></div>`}).join('');
- $('basis').textContent=`Score = correct answers before your second wrong one. Based on ${N.toLocaleString('en-GB')} simulated players; ties split by time.`;
- const SQ={ok:'🟩',life:'🟧',out:'🟥',pok:'🟨',pno:'⬛',nr:'⬜'};
- const sq=QS.map((q,k)=>SQ[status(res,k)]).join('');
- const text=`Win the Day · ${DAY.label}\n🪜 ${sc}/10 climbed${survived?' · reached the top':''}\n${p<=1?'🏆 Won the Day · ':''}Top ${fmtTop(p)}% today`+(all&&res.outAt!=null?`\n🧠 ${total}/10 overall`:'')+`\n${sq}`;
- $('share').textContent=text;$('copied').textContent='';
- $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('copied').textContent='Copied. Paste it in the group chat.'}
-  catch(e){const r=document.createRange();r.selectNodeContents($('share'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('copied').textContent='Selected. Copy with your keyboard or long-press.'}};
- const CH={ok:['c-ok','Correct'],life:['c-life','Lifeline'],out:['c-out','Out'],pok:['c-pok','Played on: right'],pno:['c-pno','Played on: wrong'],nr:['c-nr','Not played']};
- $('review').innerHTML=QS.map((q,k)=>{const stt=status(res,k),[c,l]=CH[stt],wrong=stt==='life'||stt==='out'||stt==='pno';
-  return`<li><span class="chip ${c}">${l}</span><span class="small muted">Rung ${k+1} · ${esc(q.cat)}</span><div style="font-weight:800">${esc(q.q)}</div>`+
-   (stt==='nr'?'':`<details${wrong?' open':''}><summary>Answer: ${esc(ansText(q))}</summary><p style="margin:.3em 0">${esc(q.why)}</p></details>`)+'</li>'}).join('');
- show('result');
-}
-
-$('go').addEventListener('click',()=>{st={i:0,time:0,path:[],picks:[],lifeAt:null,outAt:null,done:false};show('play');ask(0)});
-$('reset').addEventListener('click',()=>{store.del();show('intro')});
-const saved=store.get();
-if(saved&&saved.path){
- if(saved.done||saved.outAt!=null||saved.path.length===10)result(saved);
- else{st={i:saved.path.length,time:saved.time,path:saved.path,picks:saved.picks,lifeAt:saved.lifeAt,outAt:null,done:false};show('play');ask(st.i)}
-}
-}
-</script>
 </body>
 </html>
